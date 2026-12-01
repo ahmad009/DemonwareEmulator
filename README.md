@@ -8,6 +8,12 @@ This project is maintained solely for education, protocol interoperability resea
 
 The checked-in documentation describes what the current source actually does and marks incomplete or unverified behavior. It should be read as an implementation study, not as a guarantee of compatibility, security, availability, or production readiness. No official credentials, user data, or production service access are supplied by this project.
 
+## License and responsible use
+
+This project is intended solely for education, interoperability research, and controlled analysis of client/server behavior. Use it only with systems, software, and data that you own or are expressly authorized to examine. Do not use it to access accounts or services without permission, impersonate a production backend, bypass access controls, or interfere with third-party networks. Users are responsible for complying with applicable laws, service terms, and the rights of others.
+
+This repository currently does not include a `LICENSE` file, so it does not identify a specific open-source license. This responsible-use statement explains the project's purpose; it is not itself a license grant and does not replace a license. Before copying, modifying, or redistributing the code, consult the license file if one is added by the copyright holder.
+
 ## Game title mappings
 
 The active source explicitly maps these titles:
