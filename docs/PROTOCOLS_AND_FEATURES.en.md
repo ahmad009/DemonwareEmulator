@@ -16,6 +16,7 @@ The requested catalog spans the main Call of Duty releases from Black Ops throug
 | Call of Duty: Modern Warfare 3 | Explicit title ID `18409`; title-aware authentication and matchmaking plus selected auxiliary handlers. |
 | Call of Duty: Ghosts | Explicit title ID `0x415608C0`; base session representation and selected service paths, with limited title-specific coverage. |
 | Call of Duty: Advanced Warfare | Generic AES/HTTP authentication paths exist, but no explicit title mapping proving full game support; unverified. |
+| Call of Duty: WWII | No explicit title mapping or title-specific handler is declared in the active source; unverified. |
 | Call of Duty: Infinite Warfare | Generic AES/HTTP authentication paths exist, but no explicit title mapping proving full game support; unverified. |
 
 The three explicitly mapped titles above are the only ones that can be confirmed from the title map in this checkout. Generic HTTP Auth3 accepting a `title_id`, or a shared service dispatcher responding to a packet, is not proof of complete title support. For each unverified title, validate its handshake, authentication, lobby, matchmaking, storage, and required service tasks with that game's client before describing it as fully supported.
@@ -147,3 +148,4 @@ On Windows, binding ports below 1024 may require appropriate privileges. Allow T
 4. No official account, entitlement, commerce, or moderation backend is contacted.
 5. STUN cannot alter NAT or firewall policy.
 6. The default local TLS certificate is not trusted by public clients.
+
