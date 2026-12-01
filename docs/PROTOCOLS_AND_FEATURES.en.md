@@ -12,7 +12,6 @@ The requested catalog spans the main Call of Duty releases from Black Ops throug
 | Call of Duty: Black Ops II | No explicit title mapping or title-specific handler is declared in the active source; unverified. |
 | Call of Duty: Black Ops III | No explicit title mapping or title-specific handler is declared in the active source; unverified. |
 | Call of Duty: Black Ops 4 | No explicit title mapping or title-specific handler is declared in the active source; unverified. |
-| Call of Duty: Modern Warfare 2 | No explicit title mapping or title-specific handler is declared in the active source; unverified. |
 | Call of Duty: Modern Warfare 3 | Explicit title ID `18409`; title-aware authentication and matchmaking plus selected auxiliary handlers. |
 | Call of Duty: Ghosts | Explicit title ID `0x415608C0`; base session representation and selected service paths, with limited title-specific coverage. |
 | Call of Duty: Advanced Warfare | Generic AES/HTTP authentication paths exist, but no explicit title mapping proving full game support; unverified. |
