@@ -1,74 +1,32 @@
-# Demonware Emulator
+# Demonware Server
 
-Clean .NET rewrite of a private Demonware stack for:
+A single .NET 9 server process for the implemented Call of Duty service flows. It multiplexes the supported game TCP wire formats on port 3074, serves HTTP and HTTPS, provides STUN, and includes a web dashboard.
 
-- **Legacy** (3DES): t5 / t6 / iw5 / iw6
-- **Modern** (AES + Auth3): iw7 / t7 / t8 / s1 / s2 / h1 / h2
+## Games identified in the active source
 
-No third-party branding. File-backed storage only (`./data`).
+- **Call of Duty: Black Ops** — title ID `18301`.
+- **Call of Duty: Modern Warfare 3** — title ID `18409`.
+- **Call of Duty: Ghosts** — title ID `0x415608C0`.
 
-Based on Leaked Cod PDBs and alteriw/s1x/bo3/bo4 Projects
+The requested catalog from Black Ops through Infinite Warfare is listed in the [English protocol and feature guide](docs/PROTOCOLS_AND_FEATURES.en.md). Only the three games above have explicit title mappings in the active source; generic AES or HTTP authentication paths do not prove complete title-specific support.
 
 ## Ports
 
-| Port | Proto | Service |
-|------|-------|---------|
-| 3074 | UDP | STUN |
-| 3074 | TCP | Modern lobby |
-| 3078 | TCP | Legacy lobby |
-| 80 (fallback 8080) | HTTP | Auth3 / Umbrella / Uno / Fileshare |
+- TCP 3074 — game services
+- UDP 3074 — STUN
+- TCP 80 — HTTP
+- TCP 443 — HTTPS
+- TCP 18080/18081 — private loopback gateway backend
 
-## Layout
+## Projects
 
+- `src/Demonware.Server` — server executable and protocol/service handlers.
+- `src/Demonware.Core` — networking, crypto, storage, monitoring, and logging primitives.
+
+## Build and run
+
+```powershell
+dotnet restore DemonwareEmulator.sln
+dotnet build DemonwareEmulator.sln -c Release
+dotnet run --project src/Demonware.Server -c Release
 ```
-src/
-  Demonware.Core/           shared crypto, TCP, store
-  Demonware.Legacy/         3DES lobby protocol
-  Demonware.Modern/         AES lobby protocol
-  services/
-    Demonware.Service.Stun/
-    Demonware.Service.Gateway/
-    Demonware.Service.LegacyLobby/
-    Demonware.Service.ModernLobby/
-  Demonware.Host/           runs all microservices in-process
-```
-
-Each `Demonware.Service.*` project is a standalone worker. `Demonware.Host` composes them.
-
-## Run
-
-```bash
-dotnet run --project src/Demonware.Host
-```
-
-Or individually:
-
-```bash
-dotnet run --project src/services/Demonware.Service.Stun
-dotnet run --project src/services/Demonware.Service.Gateway
-dotnet run --project src/services/Demonware.Service.LegacyLobby
-dotnet run --project src/services/Demonware.Service.ModernLobby
-```
-
-Requires .NET 9+ SDK.
-
-## Legacy services (ported)
-
-| Type | Service |
-|------|---------|
-| 28/12/26 | Auth (client/server/IW5 key) |
-| 7 | Lobby (session key) |
-| 6 | bdMessaging |
-| 10 (+ex) | bdStorage |
-| 21 | bdMatchMaking |
-| 18 | bdBandwidthTest |
-| 8 | bdProfiles |
-| 12 | bdTitleUtilities |
-| 27 | bdDML |
-| 28 crypt | bdGroups |
-| 38 | bdAnticheat |
-| 86 | bdRelayService |
-| 67 | bdEventLog |
-| 23 | bdCounter |
-
-Modern AES lobby: (storage 10/58, match 21/138/145, bandwidth, DML, titles, + empty-OK for the rest).

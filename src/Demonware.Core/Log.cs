@@ -13,8 +13,7 @@ public static class Log
             Console.WriteLine();
             Console.WriteLine("  +--------------------------------------------------+");
             Console.WriteLine("  |           Demonware Emulator                     |");
-            Console.WriteLine("  |  STUN 3074u | Modern 3074t | Legacy 3078t | :80  |");
-            Console.WriteLine("  |  legacy: t5/t6/iw5/iw6   modern: iw7/t7/t8/s1/s2 |");
+            Console.WriteLine("  |  STUN 3074u | Game Lobby 3074t | HTTP :80 | HTTPS :443 |");
             Console.WriteLine("  +--------------------------------------------------+");
             Console.ForegroundColor = old;
             Console.WriteLine();

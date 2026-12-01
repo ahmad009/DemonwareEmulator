@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demonware Server Console</title><link rel="stylesheet" href="/dashboard/style.css">
+</head>
+<body>
+<section class="login" id="login"><form class="login-card" id="login-form">
+  <div class="brand"><span class="mark">DW</span><div><h1>Demonware</h1><p>Server control center</p></div></div>
+  <label for="token">Dashboard access token</label><input id="token" type="password" autocomplete="off" placeholder="Token from data/admin/dashboard-token.txt" required>
+  <button class="primary" type="submit">Connect</button><p class="hint">The token is created on first server start inside the server data folder.</p><p class="error" id="login-error" hidden></p>
+</form></section>
+<div id="shell" hidden>
+  <aside><div class="brand"><span class="mark">DW</span><div>Demonware<small>SERVER CONSOLE</small></div></div>
+    <div class="side-label">MONITOR</div>
+    <nav id="navigation" aria-label="Dashboard sections">
+      <button data-view="overview" class="active">Overview</button>
+      <button data-view="players">Connections</button>
+      <button data-view="lobbies">Lobbies</button>
+      <button data-view="storage">Storage &amp; publisher</button>
+      <button data-view="leaderboards">Leaderboards</button>
+      <button data-view="events">Game activity</button>
+      <button data-view="network">Network</button>
+      <button data-view="admin">Administration</button>
+    </nav>
+    <div class="sidebar-footer"><div class="status"><i id="side-dot"></i><span id="side-status">Connecting</span></div><small>Live server data</small><button id="logout" class="secondary">Lock dashboard</button></div>
+  </aside>
+  <main><header><div><div class="eyebrow">PRIVATE GAME SERVER</div><h1 id="page-title">Overview</h1><p id="updated">Not refreshed</p></div><div class="toolbar"><button class="secondary" id="refresh">Refresh now</button></div></header>
+    <div id="notice" role="status" hidden></div><section id="view"></section><footer>Demonware Server · Local administrative console · Live data from server APIs</footer>
+  </main>
+</div>
+<script src="/dashboard/app.js" defer></script>
+</body></html>

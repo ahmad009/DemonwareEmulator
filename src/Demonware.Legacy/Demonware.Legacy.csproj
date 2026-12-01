@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <RootNamespace>Demonware.Legacy</RootNamespace>
-    <AssemblyName>Demonware.Legacy</AssemblyName>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Demonware.Core\Demonware.Core.csproj" />
-  </ItemGroup>
-</Project>

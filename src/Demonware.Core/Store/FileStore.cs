@@ -10,7 +10,10 @@ public sealed class FileStore
 
     public FileStore(string? root = null)
     {
-        _root = Path.GetFullPath(root ?? "data");
+        // Always under AppContext.BaseDirectory so user stats land next to data/pub
+        // (same folder the publisher loader uses). Relative "data" followed CWD and
+        // silently wrote to the wrong place vs bin/.../data when Host was restarted.
+        _root = Path.GetFullPath(root ?? Path.Combine(AppContext.BaseDirectory, "data"));
         foreach (var sub in new[] { "pub", "files", "profiles", "keys", "events", "fileshare" })
             Directory.CreateDirectory(Path.Combine(_root, sub));
     }
@@ -128,7 +131,7 @@ public sealed class FileStore
     }
 }
 
-/// <summary>Per-connection session crypto keys for the legacy 3DES path.</summary>
+/// <summary>Per-connection session crypto keys for protocol V1.</summary>
 public sealed class SessionKeyMap
 {
     private readonly ConcurrentDictionary<string, byte[]> _keys = new(StringComparer.Ordinal);
