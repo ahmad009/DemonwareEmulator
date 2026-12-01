@@ -8,7 +8,7 @@ A single .NET 9 server process for the implemented Call of Duty service flows. I
 - **Call of Duty: Modern Warfare 3** — title ID `18409`.
 - **Call of Duty: Ghosts** — title ID `0x415608C0`.
 
-The requested catalog from Black Ops through Infinite Warfare is listed in the [English protocol and feature guide](docs/PROTOCOLS_AND_FEATURES.en.md). Only the three games above have explicit title mappings in the active source; generic AES or HTTP authentication paths do not prove complete title-specific support.
+The source also contains generic AES and HTTP authentication paths used by newer clients. Those handlers can accept title IDs from requests, but that alone does not establish full, title-specific support through **Call of Duty: Infinite Warfare**. The three listed games are the ones explicitly mapped in the active source; newer titles should be considered partial/unverified until validated with their clients. See [the detailed protocol and feature guide](docs/PROTOCOLS_AND_FEATURES.md).
 
 ## Ports
 
